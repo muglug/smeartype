@@ -80,6 +80,14 @@ for(const italic of ['','Italic']) {
   }
   $('font').append(group);
 }
+// Slack's Lato v3 statics from webapp/fonts/lato-3, converted from WOFF2.
+const slack=document.createElement('optgroup');slack.label='Slack Lato 3';
+for(const italic of ['','Italic']) for(const weight of ['Light','Regular','Bold','Black']) {
+  const style=[weight==='Regular'&&italic?'':weight,italic].filter(Boolean).join(' ');
+  const file=[italic,weight==='Regular'&&italic?'':weight].filter(Boolean).join('-').toLowerCase();
+  slack.append(new Option(`Slack Lato 3 ${style}`,`public/fonts/slack-lato3/lato-${file}.ttf`));
+}
+$('font').append(slack);
 async function selectFont() {
   const generation=++fontGeneration, value=$('font').value;
   try {
